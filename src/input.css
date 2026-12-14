@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg: #f7f4ee;
+    --card: #fdfbf7;
+    --raised: #efe9df;
+    --line: rgba(31, 27, 22, .1);
+    --tx: #1f1b16;
+    --tx2: #5e554a;
+    --tx3: #6f665a;
+    --ac: #3f7a2e;
+    --acfg: #fff;
+    --bad: #b84a2a;
+    --tag: #e6dfd2;
+
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+@layer components {
+  .i {
+    @apply size-4 shrink-0 fill-none stroke-current
+    [stroke-width:1.5] [stroke-linecap:round] [stroke-linejoin:round];
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-card p-6;
+  }
+
+  .ghost {
+    @apply flex h-9 w-full items-center justify-center gap-2
+    rounded-lg border border-line bg-raised text-tx transition-colors
+    hover:border-tx3 focus-visible:outline focus-visible:outline-2
+    focus-visible:outline-offset-2 focus-visible:outline-ac;
+  }
+
+  .field {
+    @apply h-9 rounded-lg border border-line bg-bg px-3 transition-colors
+    focus-visible:outline focus-visible:outline-2
+    focus-visible:outline-offset-2 focus-visible:outline-ac;
+  }
+
+  .search {
+    @apply flex h-9 items-center gap-2 rounded-lg border border-line
+    px-3 text-tx3 focus-within:outline focus-within:outline-2
+    focus-within:outline-offset-2 focus-within:outline-ac;
+  }
+
+  .strip {
+    @apply flex items-center gap-4 rounded-2xl border border-line
+    bg-card px-6 py-5;
+  }
+}

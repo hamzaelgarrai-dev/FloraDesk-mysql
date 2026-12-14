@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>FloraDesk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./dist/output.css" rel="stylesheet" />
+    <script type="module" src="./js/main.js" defer></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ldrs/dist/auto/grid.js"></script>
+  </head>
+  <body class="bg-bg font-sans text-sm leading-5 text-tx tabular-nums">
+    <svg width="0" height="0" class="absolute">
+      <defs>
+        <symbol id="search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+          />
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 24 24">
+          <path
+            d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+          />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5v14" />
+        </symbol>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path
+            d="M21 8v8a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"
+          />
+          <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="wind" viewBox="0 0 24 24">
+          <path
+            d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"
+          />
+        </symbol>
+        <symbol id="drop" viewBox="0 0 24 24">
+          <path
+            d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"
+          />
+        </symbol>
+        <symbol id="cal" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 24 24">
+          <path
+            d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"
+          />
+        </symbol>
+        <symbol id="bars" viewBox="0 0 24 24">
+          <path d="M18 20V10M12 20V4M6 20v-6" />
+        </symbol>
+        <symbol id="dl" viewBox="0 0 24 24">
+          <path
+            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+          />
+        </symbol>
+        <symbol id="cloud" viewBox="0 0 24 24">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+        </symbol>
+        <symbol id="arr" viewBox="0 0 24 24">
+          <path d="M5 12h14m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="warn" viewBox="0 0 24 24">
+          <path
+            d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"
+          />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    
+    <header
+      class="flex h-16 items-center gap-6 border-b border-line px-4 lg:px-8"
+    >
+      <a href="#" class="flex items-center gap-2 text-lg font-semibold"
+        ><svg class="i !size-5 text-ac"><use href="#leaf" /></svg>FloraDesk</a
+      >
+      
+      
+    </header>
+
+    <!-- Main dashboard content -->
+    <main
+      class="mx-auto grid max-w-[1440px] animate-rise gap-6 p-4 motion-reduce:animate-none lg:p-8"
+    >
+      <!-- Page title and weather section -->
+      <section class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h1 class="font-serif text-[44px] leading-[1.1] tracking-[-0.02em]">
+            Daily Nursery Overview
+          </h1>
+          <p class="mt-2 text-base leading-6 text-tx2">
+            Inventory, watering and weather for the nursery
+          </p>
+          <a href="#inv" class="mt-4 inline-flex items-center gap-2 font-medium transition-colors hover:text-ac">View
+            inventory <svg class="i">
+              <use href="#arr" />
+            </svg></a>
+        </div>
+      
+        <!--weather aside-->
+        <aside aria-label="Weather"
+          class="grid w-full grid-cols-[auto_1fr] items-center gap-x-6 gap-y-1 rounded-2xl border border-line bg-card px-5 py-4 lg:w-auto lg:min-w-[340px]">
+          <!-- City search (always visible) -->
+          <form id="city-form" class="col-span-2 mb-2 flex gap-2">
+            <label class="search flex-1 bg-bg">
+              <svg class="i">
+                <use href="#pin" />
+              </svg>
+              <input id="city-input" placeholder="Search a city" aria-label="City"
+                class="w-full bg-transparent text-tx outline-none" />
+            </label>
+            <button id="city-submit" type="submit"
+              class="h-9 rounded-lg border border-line bg-raised px-3 font-medium text-tx transition hover:brightness-95 disabled:opacity-60">
+              Search
+            </button>
+          </form>
+      
+          <!-- Error (hidden until something fails) -->
+          <p id="weather-error-message" class="col-span-2 mb-1 hidden text-[#e0805e]"></p>
+      
+          <!-- Loader: replaces the weather data while a city is loading -->
+          <div id="weather-loader" class="col-span-2 hidden">
+            <div class="flex h-36 items-center justify-center">
+              <l-grid id="weather-loading" size="60" speed="1.5" color="black"></l-grid>
+            </div>
+          </div>
+      
+          <!-- Weather data: hidden while loading -->
+          <div id="weather-content" class="col-span-2">
+            <div class="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-1">
+      
+              <p id="weather-city" class="col-span-2 mb-1 font-medium text-tx"></p>
+      
+              <div>
+                <b id="weather-temp" class="text-[32px] font-medium leading-none"></b>
+                <div id="weather-summary" class="mt-1 text-tx2"></div>
+              </div>
+      
+              <div class="grid gap-1 text-tx2">
+                <span class="flex items-center gap-2">
+                  <svg class="i">
+                    <use href="#wind" />
+                  </svg><span id="weather-wind"></span>
+                </span>
+                <span class="flex items-center gap-2">
+                  <svg class="i">
+                    <use href="#drop" />
+                  </svg><span id="weather-rain"></span>
+                </span>
+              </div>
+      
+              <div id="weather-note" class="col-span-2 mt-2 border-t border-line pt-3 text-tx2"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Inventory statistics section -->
+      <section class="flex flex-col gap-4 md:flex-row  ">
+        <div class="min-w-0 flex-1 rounded-2xl border border-line bg-card px-6 py-5">
+          <span class="text-tx2">Plant references</span>
+          <b id="plantReference" class="mt-2 block text-[32px] font-medium leading-none">0</b>
+        </div>
+
+        <div class="min-w-0 flex-1 rounded-2xl border border-line bg-card px-6 py-5">
+          <span class="text-tx2">Total plants</span>
+          <b id="totalPlants" class="mt-2 block text-[32px] font-medium leading-none">0</b>
+        </div>
+
+        <div class="min-w-0 flex-1 rounded-2xl border border-line bg-card px-6 py-5">
+          <span class="text-tx2">Total units</span>
+          <b id="totalUnits" class="mt-2 block text-[32px] font-medium leading-none">0</b>
+        </div>
+
+        <div class="min-w-0 flex-1 rounded-2xl border border-line bg-card px-6 py-5">
+          <span class="text-tx2">Inventory value</span>
+          <b class="mt-2 block text-[32px] font-medium leading-none">
+            <span id="incomeValue">0</span><small class="ml-1 text-base font-normal text-tx3">DH</small>
+          </b>
+        </div>
+      </section>
+
+      <!--plants inventory sections-->
+      <section id="inv" class="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+
+              <!-- Plant inventory -->
+              <div class="panel">
+
+              
+                <div class="flex items-center justify-between gap-4">
+                  <h2 class="text-lg font-medium leading-6">Plant inventory</h2>
+                  <button
+                    data-open-form
+                    class="inline-flex h-9 items-center gap-2 rounded-lg bg-ac px-4 font-medium text-acfg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac"
+                  >
+                    <svg class="i"><use href="#plus" /></svg>Add plant
+                  </button>
+                </div>
+
+                
+                <div class="mb-5 mt-4 flex flex-wrap gap-2">
+                  <label class="search min-w-[200px] flex-1 bg-card">
+                    <svg class="i"><use href="#search" /></svg>
+                    <input
+                      id="searchInput"
+                      placeholder="Search by name"
+                      aria-label="Search plants"
+                      class="w-full bg-transparent text-tx outline-none"
+                    />
+                  </label>
+
+                  <select id="categorySelect" aria-label="Category" class="field">
+                    <option value="All">All categories</option>
+                  </select>
+
+                  <select id="sortSelect" aria-label="Sort by" class="field">
+                    <option value="">Sort by</option>
+                    <option value="name-asc">Name A to Z</option>
+                    <option value="name-desc">Name Z to A</option>
+                    <option value="price-asc">Price, low to high</option>
+                    <option value="price-desc">Price, high to low</option>
+                    <option value="quantity-asc">Stock, low to high</option>
+                    <option value="quantity-desc">Stock, high to low</option>
+                  </select>
+                </div>
+
+
+                <<!--plants container grid-->
+                <div id="plants" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+                <p id="plant-error-message" class="mt-4 hidden rounded-lg border border-[#e0805e]/30 bg-[#e0805e]/10 px-4 py-3 text-[#e0805e]"></p>
+
+                <nav id="pagination" aria-label="Pagination" class="mt-6 flex items-center justify-between gap-4">
+              <button
+                id="prev-page"
+                type="button"
+                class="h-9 shrink-0 rounded-lg border border-line bg-raised px-4 font-medium text-tx transition-colors hover:border-tx3 disabled:opacity-40"
+              >
+                Previous
+              </button>
+
+              <div id="page-info" class="whitespace-nowrap text-tx2">0</div>
+
+              <button
+                id="next-page"
+                type="button"
+                class="h-9 shrink-0 rounded-lg border border-line bg-raised px-4 font-medium text-tx transition-colors hover:border-tx3 disabled:opacity-40"
+              >
+                Next
+              </button>
+            </nav>
+                
+              </div>
+
+          
+            <!--stock alert and quick actions buttons-->
+            <aside class="grid gap-6">
+
+            <!-- Stock alert: fixed height, the list scrolls inside -->
+            <div class="panel flex h-[420px] flex-col">
+              <h2 class="flex shrink-0 items-center gap-2 text-lg font-medium leading-6">
+                <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
+              </h2>
+              <p id="alert-text" class="shrink-0 text-tx2"></p>
+
+              <div
+                id="alert-list"
+                class="mt-4 grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pr-2 [scrollbar-color:var(--tx3)_transparent] [scrollbar-width:thin]"
+              ></div>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="panel">
+              <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
+              <div class="grid grid-cols-2 gap-2">
+                <button data-open-form class="ghost !justify-start px-3">
+                  <svg class="i"><use href="#plus" /></svg>Add plant
+                </button>
+                <button class="ghost !justify-start px-3">
+                  <svg class="i"><use href="#bars" /></svg>Analytics
+                </button>
+                <button class="ghost !justify-start px-3">
+                  <svg class="i"><use href="#cloud" /></svg>Weather
+                </button>
+                <button class="ghost !justify-start px-3">
+                  <svg class="i"><use href="#dl" /></svg>Export CSV
+                </button>
+              </div>
+            </div>
+            </aside>
+
+      </section>
+
+      <!-- Upcoming watering and gardening tip section -->
+      <section class="grid gap-4 lg:grid-cols-2">
+              <div class="strip">
+                <svg class="i text-tx2"><use href="#cal" /></svg>
+                <div>
+                  <b class="block font-medium">Upcoming watering</b
+                  ><span class="text-tx2">2 plants need watering soon</span>
+                </div>
+                <div class="ml-auto flex gap-2">
+                  <img
+                    src="https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?auto=format&fit=crop&w=600&q=80"
+                    alt="Aloe Vera"
+                    class="size-10 rounded-full object-cover"
+                  /><img
+                    src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80"
+                    alt="Boston Fern"
+                    class="size-10 rounded-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="strip">
+                <svg class="i text-tx2"><use href="#bulb" /></svg>
+                <div>
+                  <b class="block font-medium">Gardening tip</b
+                  ><span class="text-tx2"
+                    >Water your plants in the morning for healthier growth</span
+                  >
+                </div>
+              </div>
+      </section>
+
+
+    <!--dialogs-->
+      <dialog id="plant-dialog"
+  class="m-auto w-full max-w-2xl rounded-2xl border border-black/10 bg-white p-0 text-[#1f1b16] shadow-xl backdrop:bg-black/60">
+
+  <div class="p-8">
+    <h2 id="form-title" class="mb-6 text-xl font-medium">Add plant</h2>
+
+    <!-- novalidate: our own validation shows the errors under each input -->
+    <form id="plant-form" class="grid gap-5" novalidate>
+      <div class="grid gap-5 sm:grid-cols-2">
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Name
+          <input name="name"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="name" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Scientific name
+          <input name="scientificName"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="scientificName" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Category
+          <input name="category"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="category" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Exposition
+          <input name="exposition"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="exposition" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Watering
+          <input name="watering"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="watering" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Quantity
+          <input name="quantity" type="number" min="0" step="1"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="quantity" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Price (DH)
+          <input name="price" type="number" min="0" step="0.5"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="price" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Image URL
+          <input name="image" type="url"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="image" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+      </div>
+
+      <!-- for server errors only (for example "Failed to create the plant") -->
+      <p id="form-error" class="hidden text-sm text-[#b84a2a]"></p>
+
+      <div class="mt-2 flex justify-end gap-2">
+        <button type="button" id="plant-cancel"
+          class="h-10 rounded-lg px-4 text-[#5e554a] hover:bg-black/5">Cancel</button>
+        <button type="submit" id="form-submit"
+          class="h-10 rounded-lg bg-[#3f7a2e] px-5 font-medium text-white hover:brightness-110">Save plant</button>
+      </div>
+    </form>
+  </div>
+
+      </dialog>
+
+
+      <dialog id="delete-dialog"
+        class="m-auto w-full max-w-sm rounded-2xl border border-black/10 bg-white p-0 text-[#1f1b16] shadow-xl backdrop:bg-black/60"
+      >
+        <div class="p-6">
+          <h2 class="text-lg font-medium">Delete plant?</h2>
+          <p id="delete-message" class="mt-2 text-[#5e554a]"></p>
+          <p id="delete-error" class="mt-3 hidden text-sm text-[#b84a2a]"></p>
+
+          <div class="mt-6 flex justify-end gap-2">
+            <button type="button" id="delete-cancel"
+              class="h-10 rounded-lg px-4 text-[#5e554a] hover:bg-black/5">Cancel</button>
+            <button type="button" id="delete-confirm"
+              class="h-10 rounded-lg bg-[#b84a2a] px-5 font-medium text-white hover:brightness-110 disabled:opacity-60">Delete</button>
+          </div>
+        </div>
+      </dialog>
+
+
+    </main>
+  </body>
+</html>

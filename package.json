@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "dev": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "api": "json-server --watch ./data/plants.json --port 3000"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4",
+    "tailwindcss": "^3.4.19"
+  }
+}
