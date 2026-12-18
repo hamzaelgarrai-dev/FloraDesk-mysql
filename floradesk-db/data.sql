@@ -1,9 +1,5 @@
 
 
-
--- 1. categorie (5 rows)
--- "Fruitier" has no plant on purpose (rule 2: zero or more plants,
--- and it can be deleted, unlike the others - rule 9)
 INSERT INTO categorie (id, nom) VALUES
   (1, 'Intérieur'),
   (2, 'Extérieur'),
@@ -12,7 +8,6 @@ INSERT INTO categorie (id, nom) VALUES
   (5, 'Fruitier');
 
 
--- 2. fournisseur (4 rows)
 INSERT INTO fournisseur (id, nom, ville, telephone) VALUES
   (1, 'Pépinières du Souss', 'Agadir',     '0528-23-45-67'),
   (2, 'Flora Maroc',         'Casablanca', '0522-45-67-89'),
@@ -20,8 +15,7 @@ INSERT INTO fournisseur (id, nom, ville, telephone) VALUES
   (4, 'Agri Vert',           'Meknès',     '0535-52-48-36');
 
 
--- 3. client (5 rows)
--- Omar Tazi has no order (rule 5: zero or more orders)
+
 INSERT INTO client (id, nom, ville, telephone, email) VALUES
   (1, 'Salma Benali',        'Casablanca', '0661-23-45-67', 'salma.benali@example.com'),
   (2, 'Youssef El Idrissi',  'Rabat',      '0662-34-56-78', 'youssef.elidrissi@example.com'),
@@ -30,9 +24,7 @@ INSERT INTO client (id, nom, ville, telephone, email) VALUES
   (5, 'Omar Tazi',           'Tanger',     '0664-56-78-90', 'omar.tazi@example.com');
 
 
--- 4. plante (12 rows)
--- Special cases: Jasmin has stock 0, Sansevieria and Romarin are
--- below their alert threshold (stock < seuil_alerte)
+
 INSERT INTO plante (id, nom, prix, stock, seuil_alerte, id_categorie) VALUES
   (1,  'Monstera deliciosa', 25.00, 12,  5, 1),
   (2,  'Ficus lyrata',       45.00,  8,  3, 1),
@@ -48,9 +40,7 @@ INSERT INTO plante (id, nom, prix, stock, seuil_alerte, id_categorie) VALUES
   (12, 'Echeveria',           7.50, 20,  6, 4);
 
 
--- 5. plante_fournisseur (17 rows)
--- Several plants have two suppliers, each with its own purchase price
--- (rule 4). Purchase price is always below the selling price.
+
 INSERT INTO plante_fournisseur (id_plante, id_fournisseur, prix_achat) VALUES
   (1,  1, 14.00),
   (1,  2, 15.50),
@@ -71,8 +61,7 @@ INSERT INTO plante_fournisseur (id_plante, id_fournisseur, prix_achat) VALUES
   (12, 2,  3.80);
 
 
--- 6. commande (8 rows)
--- The three statuses are used: en attente, livrée, annulée
+
 INSERT INTO commande (id, date_commande, statut, id_client) VALUES
   (1, '2026-10-05', 'livrée',     1),
   (2, '2026-10-18', 'livrée',     2),
@@ -84,10 +73,7 @@ INSERT INTO commande (id, date_commande, statut, id_client) VALUES
   (8, '2026-12-14', 'en attente', 1);
 
 
--- 7. ligne_commande (17 rows)
--- Every order has at least one line (rule 7).
--- prix_unitaire is the price at the time of the order: it can differ
--- from the current plante.prix (see orders 1 and 3 for Monstera).
+
 INSERT INTO ligne_commande (id_commande, id_plante, quantite, prix_unitaire) VALUES
   (1, 1,   2, 23.00),
   (1, 3,   3, 12.50),
